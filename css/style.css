@@ -84,3 +84,20 @@ button:disabled {
 #message {
     color: #bbb;
 }
+.movie-detail {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+.movie-detail img {
+    width: 300px;
+    max-width: 100%;
+    border-radius:8px ;
+}
+.movie-detail .info {
+    flex: 1;
+    min-width: 260px;
+}
+.movie-detail ul {
+    padding-left: 20px;
+}

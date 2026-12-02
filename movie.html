@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinéma - Détails du film</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Cinéma</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="search.html">Rechercher</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="message"></p>
+    <article id="movie" class="movie-detail" hidden>
+      <img id="poster" alt="">
+      <div class="info">
+        <h2 id="title"></h2>
+        <p><strong>Genre :</strong> <span id="genre"></span></p>
+        <p><strong>Acteurs :</strong> <span id="actors"></span></p>
+        <p><strong>Résumé :</strong> <span id="plot"></span></p>
+        <p><strong>Notes :</strong></p>
+        <ul id="ratings"></ul>
+        <p><strong>Date de sortie DVD :</strong> <span id="dvd"></span></p>
+      </div>
+    </article>
+  </main>
+
+  <script type="module" src="js/movie.js"></script>
+</body>
+</html>
