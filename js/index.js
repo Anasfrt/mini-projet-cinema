@@ -14,6 +14,9 @@ const loadMoreBtn = document.getElementById("load-more");
 const shown = new Set(); // évite les doublons
 let page = 1;
 
+
+
+
 function addCard(movie) {
   if (movie.Response === "False" || shown.has(movie.imdbID)) return;
   shown.add(movie.imdbID);
@@ -34,10 +37,15 @@ function addCard(movie) {
   container.appendChild(card);
 }
 
+
+
+
 async function loadTrending() {
   const movies = await Promise.all(TRENDING_TITLES.map((t) => getMovieByTitle(t)));
   movies.forEach(addCard);
 }
+
+
 
 async function loadMore2024() {
   loadMoreBtn.disabled = true;
@@ -58,6 +66,8 @@ async function loadMore2024() {
   }
   loadMoreBtn.disabled = false;
 }
+
+
 
 loadMoreBtn.addEventListener("click", loadMore2024);
 loadTrending();
