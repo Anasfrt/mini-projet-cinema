@@ -67,7 +67,5 @@ async function loadMore2024() {
   loadMoreBtn.disabled = false;
 }
 
-
-
 loadMoreBtn.addEventListener("click", loadMore2024);
 loadTrending();
