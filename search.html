@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinéma - Recherche</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Cinéma</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="search.html">Rechercher</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Rechercher un film</h2>
+    <input type="search" id="search-input" placeholder="Titre du film (en anglais)..." autocomplete="off">
+    <p id="message"></p>
+    <section id="results" class="movies"></section>
+    <button id="load-more" type="button" hidden>Charger plus de résultats</button>
+  </main>
+
+  <script type="module" src="js/search.js"></script>
+</body>
+</html>
