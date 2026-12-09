@@ -7,34 +7,36 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <h1>Cinema</h1>
-    <nav>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">C</span><span>Cinéma<span class="brand-dot">.</span></span></a>
+    <nav aria-label="Navigation principale">
       <a href="index.html">Accueil</a>
       <a href="search.html">Rechercher</a>
     </nav>
   </header>
 
-  <main>
-    <p id="message"></p>
+  <main class="page-main detail-main">
+    <a class="back-link" href="javascript:history.back()">← Retour</a>
+    <p id="message" class="status-message" role="status" aria-live="polite"></p>
     <article id="movie" class="movie-detail" hidden>
       <img id="poster" alt="">
       
       <div class="info">
+        <p class="eyebrow">FICHE DU FILM</p>
 
         <h2 id="title"></h2>
 
-        <p><strong>Genre :</strong> <span id="genre"></span></p>
-        <p><strong>Acteurs :</strong> <span id="actors"></span></p>
-        <p><strong>Résumé :</strong> <span id="plot"></span></p>
-        <p><strong>Notes :</strong></p>
-        <ul id="ratings"></ul>
-        <p><strong>Date de sortie DVD :</strong> <span id="dvd"></span></p>
+        <div class="detail-meta"><span class="meta-label">Genre</span><span id="genre"></span></div>
+        <div class="detail-meta"><span class="meta-label">Acteurs</span><span id="actors"></span></div>
+        <div class="plot-block"><h3>Résumé</h3><p id="plot"></p></div>
+        <div class="detail-meta"><span class="meta-label">Notes</span><ul id="ratings" class="ratings-list"></ul></div>
+        <div class="detail-meta"><span class="meta-label">Sortie DVD</span><span id="dvd"></span></div>
       </div>
 
 
     </article>
   </main>
+  <footer class="site-footer"><span>Cinéma<span class="brand-dot">.</span></span><span>Les histoires qui restent avec vous.</span></footer>
 
   <script type="module" src="js/movie.js"></script>
 </body>

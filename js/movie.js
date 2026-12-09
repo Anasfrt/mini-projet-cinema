@@ -8,7 +8,10 @@ const MONTHS = {
   Jul: "07", Aug: "08", Sep: "09", Oct: "10", Nov: "11", Dec: "12"
 };
 
-// OMDb donne "26 Nov 2024" -> on veut "26/11/2024"
+
+
+
+
 function formatDate(date) {
   if (!date || date === "N/A") return "Non disponible";
   const [day, month, year] = date.split(" ");
@@ -40,6 +43,9 @@ async function showMovie() {
     if (movie.Poster !== "N/A") {
       poster.src = movie.Poster;
       poster.alt = `Poster de ${movie.Title}`;
+      poster.addEventListener("error", () => {
+        poster.hidden = true;
+      }, { once: true });
     } else {
       poster.hidden = true;
     }

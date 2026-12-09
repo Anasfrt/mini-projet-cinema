@@ -9,7 +9,7 @@ let currentQuery = "";
 let page = 1;
 let shownCount = 0;
 let timer;
-let requestId = 0; // ignore les anciennes réponses
+let requestId = 0;
 
 function createCard(movie) {
   const poster = movie.Poster !== "N/A"
@@ -23,6 +23,16 @@ function createCard(movie) {
     <h3>${movie.Title}</h3>
     <a href="movie.html?id=${movie.imdbID}">En savoir plus</a>
   `;
+
+  const posterImage = card.querySelector("img");
+  if (posterImage) {
+    posterImage.addEventListener("error", () => {
+      const fallback = document.createElement("div");
+      fallback.className = "no-poster";
+      fallback.textContent = "Poster indisponible";
+      posterImage.replaceWith(fallback);
+    }, { once: true });
+  }
   return card;
 }
 
@@ -38,7 +48,7 @@ async function loadResults(reset) {
 
   try {
     const data = await searchMovies(currentQuery, page);
-    if (myRequest !== requestId) return; // une recherche plus récente existe
+    if (myRequest !== requestId) return;
 
     if (data.Response === "False") {
       if (reset) {
@@ -61,7 +71,10 @@ async function loadResults(reset) {
   }
 }
 
-// Recherche en temps réel : à chaque frappe (avec un petit délai de 300 ms)
+
+
+
+
 input.addEventListener("input", () => {
   clearTimeout(timer);
   const query = input.value.trim();
@@ -78,6 +91,14 @@ input.addEventListener("input", () => {
     currentQuery = query;
     loadResults(true);
   }, 300);
+});
+
+document.querySelectorAll(".search-suggestion").forEach((button) => {
+  button.addEventListener("click", () => {
+    input.value = button.dataset.query;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.focus();
+  });
 });
 
 loadMoreBtn.addEventListener("click", () => {

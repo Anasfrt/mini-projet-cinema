@@ -7,21 +7,31 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <h1>Cinéma</h1>
-    <nav>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">C</span><span>Cinéma<span class="brand-dot">.</span></span></a>
+    <nav aria-label="Navigation principale">
       <a href="index.html">Accueil</a>
-      <a href="search.html">Rechercher</a>
+      <a class="active" href="search.html">Rechercher</a>
     </nav>
   </header>
 
-  <main>
-    <h2>Rechercher un film</h2>
-    <input type="search" id="search-input" placeholder="Titre du film (en anglais)..." autocomplete="off">
-    <p id="message"></p>
-    <section id="results" class="movies"></section>
-    <button id="load-more" type="button" hidden>Charger plus de résultats</button>
+  <main class="page-main search-main">
+    <section class="page-intro"><p class="eyebrow">TROUVEZ VOTRE PROCHAIN FILM</p><h1>Qu'avez-vous envie de voir ?</h1><p>Recherchez un titre en anglais et laissez-vous inspirer.</p></section>
+    <div class="search-panel">
+      <label for="search-input">Titre du film</label>
+      <div class="search-field"><span aria-hidden="true">⌕</span><input type="search" id="search-input" placeholder="Ex. The Grand Budapest Hotel" autocomplete="off"><span class="search-hint">Recherche en direct</span></div>
+      <div class="suggestions" aria-label="Suggestions de recherche"><span>Suggestions :</span>
+        <button class="search-suggestion" type="button" data-query="Dune">Dune</button>
+        <button class="search-suggestion" type="button" data-query="Batman">Batman</button>
+        <button class="search-suggestion" type="button" data-query="Toy Story">Toy Story</button>
+        <button class="search-suggestion" type="button" data-query="The Matrix">The Matrix</button>
+      </div>
+    </div>
+    <p id="message" class="status-message" role="status" aria-live="polite"></p>
+    <section id="results" class="movies" aria-label="Résultats de recherche"></section>
+    <div class="load-more-wrap"><button id="load-more" class="button-primary" type="button" hidden>Charger plus de résultats <span aria-hidden="true">↓</span></button></div>
   </main>
+  <footer class="site-footer"><span>Cinéma<span class="brand-dot">.</span></span><span>Les histoires qui restent avec vous.</span></footer>
 
   <script type="module" src="js/search.js"></script>
 </body>
