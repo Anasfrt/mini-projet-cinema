@@ -210,6 +210,7 @@ h2 {
   font-size: .88rem;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
+  line-clamp: 4;
 }
 .movie-card a {
   display: inline-flex;
