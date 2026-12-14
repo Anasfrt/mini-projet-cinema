@@ -20,7 +20,7 @@ function createCard(movie) {
   card.className = "movie-card";
   card.innerHTML = `
     ${poster}
-    <h3>${movie.Title}</h3>
+    <h3>${movie.Title} <span class="year">${movie.Year}</span></h3>
     <a href="movie.html?id=${movie.imdbID}">En savoir plus</a>
   `;
 
