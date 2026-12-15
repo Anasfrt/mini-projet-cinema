@@ -3,7 +3,7 @@
 Site web de films utilisant l'API OMDb (The Open Movie Database).
 
 ## Auteur
-Anas Farhat
+Anas Farhat - Elhem Akerdine
 
 ## Dépôt GitHub
 https://github.com/Anasfrt/mini-projet-cinema
